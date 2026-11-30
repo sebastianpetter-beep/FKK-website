@@ -1,4 +1,4 @@
-const CACHE="fkk-vorstand2-static-v4";
+const CACHE="fkk-vorstand2-static-v5";
 const PUBLIC=["/vorstand2/offline.html","/vorstand2/app.css","/vorstand2/app.js","/vorstand2/manifest.webmanifest","/vorstand2/icon-192.svg","/vorstand2/icon-512.svg","/vorstand2/icon-maskable.svg","/assets/fkk-logo.jpeg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PUBLIC)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("fkk-vorstand2-static-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

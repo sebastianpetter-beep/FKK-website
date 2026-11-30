@@ -105,3 +105,18 @@ function addSearch(selectId){
 }
 ["mailSingle","whatsappMember","smsMember"].forEach(addSearch);
 })();
+
+/* 1.4 document library controls */
+(function(){
+"use strict";
+const el=id=>document.getElementById(id),root=el("documents");if(!root)return;
+function view(cards){el("docTableView").hidden=cards;el("docCardView").hidden=!cards;el("docViewTable").setAttribute("aria-pressed",String(!cards));el("docViewCards").setAttribute("aria-pressed",String(cards));}
+el("docViewTable").addEventListener("click",()=>view(false));el("docViewCards").addEventListener("click",()=>view(true));
+["docFilterCategory","docFilterType","docSort","docSearchAll"].forEach(id=>el(id).addEventListener("change",renderDocuments));
+el("docHome").addEventListener("click",()=>{currentDocumentFolder=null;renderDocuments();fillDocumentSelectors();});
+el("docRefresh").addEventListener("click",async()=>{const btn=el("docRefresh");btn.disabled=true;btn.textContent="Wird geladen …";try{await loadDocuments();}catch(e){el("docResultCount").textContent="Dokumente konnten nicht geladen werden.";}finally{btn.disabled=false;btn.textContent="↻ Aktualisieren";}});
+el("docFile").addEventListener("change",()=>{const f=el("docFile").files[0];el("docFileName").textContent=f?f.name+" · "+formatBytes(f.size):"Vom Smartphone oder Computer";});
+const panels=["documentUpload","docEditPanel","docMailPanel"];
+panels.forEach(id=>{const p=el(id);let previous=!p.classList.contains("hidden");new MutationObserver(()=>{const on=!p.classList.contains("hidden");if(on&&!previous){panels.filter(x=>x!==id).forEach(x=>el(x).classList.add("hidden"));p.scrollIntoView({behavior:"smooth",block:"start"});}previous=on;}).observe(p,{attributes:true,attributeFilter:["class"]});});
+new MutationObserver(()=>{if(!el("docFile").files.length)el("docFileName").textContent="Vom Smartphone oder Computer";}).observe(el("docUploadMessage"),{childList:true,subtree:true});
+})();
