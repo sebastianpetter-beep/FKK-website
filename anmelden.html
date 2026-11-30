@@ -74,6 +74,7 @@ footer{background:#053d1d;color:#fff;padding:20px}.foot{max-width:900px;margin:a
 <div id="ehepartnerNameWrap" style="display:none"><label>Ehepartner – Vorname *</label><input name="ehe_vorname" id="eheVorname"></div>
 <div id="ehepartnerNachnameWrap" style="display:none"><label>Ehepartner – Nachname *</label><input name="ehe_nachname" id="eheNachname"></div>
 <div id="ehepartnerTelefonWrap" style="display:none"><label for="eheTelefon">Ehepartner – Handynummer (freiwillig)</label><input type="tel" inputmode="tel" autocomplete="off" name="ehe_telefon" id="eheTelefon" maxlength="80" placeholder="z. B. 0151 12345678"></div>
+<div id="ehepartnerEmailWrap" style="display:none"><label for="eheEmail">Ehepartner – E-Mail-Adresse (freiwillig)</label><input type="email" inputmode="email" autocomplete="off" name="ehe_email" id="eheEmail" maxlength="160" placeholder="name@beispiel.de"><small class="hint">Bei Angabe einer E-Mail-Adresse erhält auch der Ehepartner eine eigene Willkommensmail.</small></div>
 <div id="ehepartnerGeburtWrap" style="display:none"><label>Ehepartner – Geburtsdatum *</label><input type="date" name="ehe" id="eheGeburt"></div>
 <div id="ehepartnerGeschlechtWrap" style="display:none"><label>Ehepartner – Geschlecht *</label><div class="choice gender-choice"><label><input type="radio" name="ehe_geschlecht" value="female"> Weiblich</label><label><input type="radio" name="ehe_geschlecht" value="male"> Männlich</label><label><input type="radio" name="ehe_geschlecht" value="diverse"> Divers</label></div></div>
 </div><div class="actions"><button type="button" class="secondary prev">← Zurück</button><button type="button" class="primary next">Weiter →</button></div></section>
@@ -106,12 +107,12 @@ Wir verarbeiten deine Angaben zur Bearbeitung des Aufnahmeantrags, zur Mitgliede
 <script>
 const root=document, form=root.getElementById('f'), sections=[...root.querySelectorAll('.section')], steps=[...root.querySelectorAll('.step')]; let i=0;
 function show(n){i=Math.max(0,Math.min(3,n));sections.forEach((s,x)=>s.classList.toggle('on',x===i));steps.forEach((s,x)=>s.classList.toggle('on',x===i));if(i===3)review();window.scrollTo({top:0,behavior:'smooth'})}
-function validSection(){if(i===1 && val('ehepartner_dabei')==='Ja'){for(const n of ['ehe_vorname','ehe_nachname','ehe']){const el=form.elements[n];if(!el.value){el.setCustomValidity('Bitte ergänze die Angaben zum Ehepartner.');el.reportValidity();return false}else el.setCustomValidity('')}}if(i===2 && ibanEl.value && !ibanChecksumValid(ibanEl.value)){ibanEl.setCustomValidity('Bitte prüfe die IBAN. Die eingegebene IBAN ist formal nicht gültig.');ibanEl.reportValidity();return false} const req=[...sections[i].querySelectorAll('[required]')];for(const el of req){if(!el.checkValidity()){el.reportValidity();return false}}return true}
+function validSection(){if(i===1 && val('ehepartner_dabei')==='Ja'){for(const n of ['ehe_vorname','ehe_nachname','ehe']){const el=form.elements[n];if(!el.value){el.setCustomValidity('Bitte ergänze die Angaben zum Ehepartner.');el.reportValidity();return false}else el.setCustomValidity('')}}if(i===1 && val('ehepartner_dabei')==='Ja' && !form.elements['ehe_email'].checkValidity()){form.elements['ehe_email'].reportValidity();return false}if(i===2 && ibanEl.value && !ibanChecksumValid(ibanEl.value)){ibanEl.setCustomValidity('Bitte prüfe die IBAN. Die eingegebene IBAN ist formal nicht gültig.');ibanEl.reportValidity();return false} const req=[...sections[i].querySelectorAll('[required]')];for(const el of req){if(!el.checkValidity()){el.reportValidity();return false}}return true}
 root.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{if(validSection())show(i+1)}));root.querySelectorAll('.prev').forEach(b=>b.addEventListener('click',()=>show(i-1)));
 function val(n){const e=form.elements[n];return e?e.value:''}
 function fmtDate(v){if(!v)return '—';const [y,m,d]=v.split('-');return `${d}.${m}.${y}`}
 function review(){const art=form.querySelector('input[name=art]:checked').value;const rows=[
-['Mitgliedschaft',art],['Jahresbeitrag',(()=>{const x=calculatedFee();return x.amount!==null?(x.amount+',- €'):'nach Geburtsdatum'})()],['Vorname, Nachname',`${val('vorname')} ${val('nachname')}`],['Adresse',val('strasse')+' '+val('hausnummer')+', '+val('plz')+' '+val('ort')],['Telefon',val('telefon')],['E-Mail',val('email')],['Geburtsdatum',fmtDate(val('geburt'))],['Ehepartner',val('ehepartner_dabei')==='Ja'?((val('ehe_vorname')+' '+val('ehe_nachname')).trim()):'—'],['Ehepartner Geburtsdatum',val('ehepartner_dabei')==='Ja'?fmtDate(val('ehe')):'—'],['Ehepartner Handynummer',val('ehepartner_dabei')==='Ja'?(val('ehe_telefon')||'—'):'—'],['IBAN',val('iban')],['SEPA-Zustimmung','Ja'],['Antragsdatum',new Date().toLocaleDateString('de-DE')]];
+['Mitgliedschaft',art],['Jahresbeitrag',(()=>{const x=calculatedFee();return x.amount!==null?(x.amount+',- €'):'nach Geburtsdatum'})()],['Vorname, Nachname',`${val('vorname')} ${val('nachname')}`],['Adresse',val('strasse')+' '+val('hausnummer')+', '+val('plz')+' '+val('ort')],['Telefon',val('telefon')],['E-Mail',val('email')],['Geburtsdatum',fmtDate(val('geburt'))],['Ehepartner',val('ehepartner_dabei')==='Ja'?((val('ehe_vorname')+' '+val('ehe_nachname')).trim()):'—'],['Ehepartner Geburtsdatum',val('ehepartner_dabei')==='Ja'?fmtDate(val('ehe')):'—'],['Ehepartner Handynummer',val('ehepartner_dabei')==='Ja'?(val('ehe_telefon')||'—'):'—'],['Ehepartner E-Mail',val('ehepartner_dabei')==='Ja'?(val('ehe_email')||'—'):'—'],['IBAN',val('iban')],['SEPA-Zustimmung','Ja'],['Antragsdatum',new Date().toLocaleDateString('de-DE')]];
 root.getElementById('summary').innerHTML=rows.map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]||'—'}</span></div>`).join('')}
 
 const ibanEl=document.getElementById('iban');
@@ -179,6 +180,7 @@ const payload={
   ehe_vorname: val('ehe_vorname'),
   ehe_nachname: val('ehe_nachname'),
   ehe_telefon: val('ehepartner_dabei')==='Ja'?val('ehe_telefon'):'',
+  ehe_email: val('ehepartner_dabei')==='Ja'?val('ehe_email'):'',
   ehe: val('ehe'),
   ehe_geschlecht: form.querySelector('input[name=ehe_geschlecht]:checked')?.value || '',
   iban: val('iban'),
@@ -204,6 +206,7 @@ try{
   root.querySelector('.steps').style.display='none';
   root.getElementById('applicationNo').textContent=data.application_no || '—';
   root.getElementById('success').classList.add('on');
+  const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='padding:12px;border-radius:10px;background:#edf7ef;color:#07512c;line-height:1.5';notice.textContent=data.message||'Dein Antrag wurde übermittelt.';if(data.warning){notice.style.background='#fff4df';notice.style.color='#784800';notice.textContent+=' '+data.warning;}root.getElementById('success').prepend(notice);
   root.getElementById('welcomeFrame').src=backend+'/welcome';
   window.scrollTo({top:0,behavior:'smooth'});
 }catch(err){
@@ -214,7 +217,7 @@ try{
 }
 });
 
-const eheSelect=document.getElementById('ehepartnerDabei');function toggleEhepartner(){const yes=eheSelect.value==='Ja';['ehepartnerNameWrap','ehepartnerNachnameWrap','ehepartnerGeburtWrap','ehepartnerGeschlechtWrap','ehepartnerTelefonWrap'].forEach(id=>document.getElementById(id).style.display=yes?'block':'none');['eheVorname','eheNachname','eheGeburt'].forEach(id=>{const el=document.getElementById(id);el.required=yes;if(!yes){el.value='';el.setCustomValidity('')}});const tel=document.getElementById('eheTelefon');tel.disabled=!yes;if(!yes)tel.value='';document.querySelectorAll('input[name=ehe_geschlecht]').forEach(el=>{el.required=yes;if(!yes)el.checked=false})}eheSelect.addEventListener('change',toggleEhepartner);toggleEhepartner();
+const eheSelect=document.getElementById('ehepartnerDabei');function toggleEhepartner(){const yes=eheSelect.value==='Ja';['ehepartnerNameWrap','ehepartnerNachnameWrap','ehepartnerGeburtWrap','ehepartnerGeschlechtWrap','ehepartnerTelefonWrap','ehepartnerEmailWrap'].forEach(id=>document.getElementById(id).style.display=yes?'block':'none');['eheVorname','eheNachname','eheGeburt'].forEach(id=>{const el=document.getElementById(id);el.required=yes;if(!yes){el.value='';el.setCustomValidity('')}});for(const id of ['eheTelefon','eheEmail']){const el=document.getElementById(id);el.disabled=!yes;if(!yes){el.value='';el.setCustomValidity('');}}document.querySelectorAll('input[name=ehe_geschlecht]').forEach(el=>{el.required=yes;if(!yes)el.checked=false})}eheSelect.addEventListener('change',toggleEhepartner);toggleEhepartner();
 
 function ageOnToday(v){if(!v)return null;const b=new Date(v+"T12:00:00"),t=new Date();let a=t.getFullYear()-b.getFullYear();if((t.getMonth()<b.getMonth())||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate()))a--;return a}
 function calculatedFee(){const art=form.querySelector('input[name=art]:checked').value;if(art==='Passiv')return {label:'Passives Mitglied',amount:15};if(val('ehepartner_dabei')==='Ja')return {label:'Ehepaar · gemeinsamer Jahresbeitrag',amount:99};const age=ageOnToday(val('geburt'));if(age===null)return {label:'Aktives Mitglied · Beitrag nach Geburtsdatum',amount:null};if(age<16)return {label:'Aktiv · unter 16 Jahre',amount:22};if(age<18)return {label:'Aktiv · 16 bis unter 18 Jahre',amount:33};return {label:'Aktiv · ab 18 Jahre',amount:66}}
