@@ -122,7 +122,7 @@ html.device-mobile #memberEdit>div{grid-template-columns:1fr!important}
 .portal-user-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .portal-user-actions .btn{min-height:40px}
 </style></head>
-<body><div id="activateGate" class="loginGate hidden"><form id="activateForm" class="loginBox"><img src="assets/fkk-logo.jpeg" alt="FKK"><h1>Zugang aktivieren</h1><p>Lege jetzt dein persönliches Passwort für die FKK Vorstandszentrale fest.</p><label for="newPassword">Neues Passwort · mindestens 12 Zeichen</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="newPassword2">Passwort wiederholen</label><input id="newPassword2" type="password" minlength="12" autocomplete="new-password" required><button class="btn" type="submit">Passwort festlegen</button><div id="activateError" class="loginError"></div></form></div><div id="loginGate" class="loginGate"><form id="loginForm" class="loginBox"><img src="assets/fkk-logo.jpeg" alt="FKK"><h1>FKK Vorstand</h1><p>Geschützter Bereich des FKK · App 1.4</p><label for="loginUser">Benutzername oder E-Mail</label><input id="loginUser" autocomplete="username" required><label for="loginPassword">Passwort</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn" id="loginButton" type="submit">Sicher anmelden</button><div id="loginProgress" class="login-progress" aria-live="polite"><div class="login-progress-track"><div id="loginProgressFill" class="login-progress-fill"></div></div><div id="loginProgressLabel" class="login-progress-label">0 %</div></div><div id="loginError" class="loginError"></div><button type="button" class="fkk-app-install" id="fkkInstall">↓ App installieren</button><div id="fkkInstallHelp" hidden></div></form></div>
+<body><div id="activateGate" class="loginGate hidden"><form id="activateForm" class="loginBox"><img src="assets/fkk-logo.jpeg" alt="FKK"><h1>Zugang aktivieren</h1><p>Lege jetzt dein persönliches Passwort für die FKK Vorstandszentrale fest.</p><label for="newPassword">Neues Passwort · mindestens 12 Zeichen</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><label for="newPassword2">Passwort wiederholen</label><input id="newPassword2" type="password" minlength="12" autocomplete="new-password" required><button class="btn" type="submit">Passwort festlegen</button><div id="activateError" class="loginError"></div></form></div><div id="loginGate" class="loginGate"><form id="loginForm" class="loginBox"><img src="assets/fkk-logo.jpeg" alt="FKK"><h1>FKK Vorstand</h1><p>Geschützter Bereich des FKK · App 1.5</p><label for="loginUser">Benutzername oder E-Mail</label><input id="loginUser" autocomplete="username" required><label for="loginPassword">Passwort</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn" id="loginButton" type="submit">Sicher anmelden</button><div id="loginProgress" class="login-progress" aria-live="polite"><div class="login-progress-track"><div id="loginProgressFill" class="login-progress-fill"></div></div><div id="loginProgressLabel" class="login-progress-label">0 %</div></div><div id="loginError" class="loginError"></div><button type="button" class="fkk-app-install" id="fkkInstall">↓ App installieren</button><div id="fkkInstallHelp" hidden></div></form></div>
 <script>
 (function(){
   var form=document.getElementById("loginForm");
@@ -353,22 +353,11 @@ html.device-mobile #memberEdit>div{grid-template-columns:1fr!important}
 </section>
 </main></div>
 <div id="mailPreviewModal" class="loginGate hidden" style="z-index:2600;background:rgba(0,0,0,.65)"><div class="loginBox" style="width:min(760px,96vw);max-height:94vh;overflow:auto;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center"><h2>👁️ E-Mail-Vorschau</h2><button type="button" onclick="mailPreviewModal.classList.add('hidden')" style="border:0;background:transparent;font-size:26px;cursor:pointer">×</button></div><div id="mailPreviewSubject" class="note"></div><div id="mailPreviewFrame" style="margin-top:12px"></div><div id="mailPreviewAttachments" style="margin-top:12px"></div><button class="btn gray" type="button" onclick="mailPreviewModal.classList.add('hidden')" style="margin-top:14px">Schließen</button></div></div>
-<div id="newMemberModal" class="loginGate hidden" style="z-index:1001"><div class="loginBox" style="width:min(760px,100%);max-height:94vh;overflow:auto"><h1>Mitglied manuell anlegen</h1><p>Der Datensatz wird direkt im geschützten Mitgliederregister gespeichert.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="newMemberFields"><label>Vorname<input id="nFirst"></label><label>Nachname<input id="nLast"></label><label>Geburtsdatum<input id="nBirth" type="date"></label><label>Telefon<input id="nPhone" type="tel"></label><label>E-Mail<input id="nEmail" type="email"></label><label>Straße / Hausnummer<input id="nStreet"></label><label>PLZ<input id="nZip"></label><label>Ort<input id="nCity"></label><label>Eintrittsdatum<input id="nEntry" type="date"></label><label>Eintrittsjahr<input id="nEntryYear" type="number"></label><label>Status<select id="nStatus"><option>Aktiv</option><option>Passiv</option><option>Ungeklärt</option></select></label><label>Zahlungsart<input id="nPayment"></label><label style="grid-column:1/-1">IBAN (optional)<input id="nIban" autocomplete="off" placeholder="DE00 0000 0000 0000 0000 00"></label></div><div id="newMemberMessage" style="margin-top:12px"></div><div class="toolbar" style="margin-top:16px"><button class="btn" type="button" id="saveNewMember">Mitglied speichern</button><button class="btn red" type="button" id="cancelNewMember">Abbrechen</button></div></div></div><div id="memberModal" class="loginGate hidden" style="z-index:2100;background:rgba(0,0,0,.65)">
-  <div class="loginBox" style="max-width:760px;width:min(94vw,760px);text-align:left;max-height:90vh;overflow:auto">
-    <button type="button" onclick="closeMember()" style="float:right;border:0;background:transparent;font-size:24px;cursor:pointer">×</button>
-    <h1 style="text-align:left">Mitgliederakte</h1>
-    <div id="memberDetail"></div>
-    <div id="memberEdit" class="hidden"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
-      <button class="btn" id="memberEditButton" type="button">Bearbeiten</button>
-      <button class="btn yellow" id="memberSpouseButton" type="button">💍 Ehepartner</button>
-      <button class="btn" id="memberBankButton" type="button">🏦 Bankverbindung</button>
-      <button class="btn hidden" id="memberSaveButton" type="button">Speichern</button>
-      <button class="btn hidden" id="memberCancelButton" type="button">Abbrechen</button>
-    </div>
-    <div id="memberMessage" style="margin-top:12px"></div>
-  </div>
-</div>
+<div id="newMemberModal" class="loginGate hidden" style="z-index:1001"><div class="loginBox" style="width:min(760px,100%);max-height:94vh;overflow:auto"><h1>Mitglied manuell anlegen</h1><p>Der Datensatz wird direkt im geschützten Mitgliederregister gespeichert.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="newMemberFields"><label>Vorname<input id="nFirst"></label><label>Nachname<input id="nLast"></label><label>Geburtsdatum<input id="nBirth" type="date"></label><label>Telefon<input id="nPhone" type="tel"></label><label>E-Mail<input id="nEmail" type="email"></label><label>Straße / Hausnummer<input id="nStreet"></label><label>PLZ<input id="nZip"></label><label>Ort<input id="nCity"></label><label>Eintrittsdatum<input id="nEntry" type="date"></label><label>Eintrittsjahr<input id="nEntryYear" type="number"></label><label>Status<select id="nStatus"><option>Aktiv</option><option>Passiv</option><option>Ungeklärt</option></select></label><label>Zahlungsart<input id="nPayment"></label><label style="grid-column:1/-1">IBAN (optional)<input id="nIban" autocomplete="off" placeholder="DE00 0000 0000 0000 0000 00"></label></div><div id="newMemberMessage" style="margin-top:12px"></div><div class="toolbar" style="margin-top:16px"><button class="btn" type="button" id="saveNewMember">Mitglied speichern</button><button class="btn red" type="button" id="cancelNewMember">Abbrechen</button></div></div></div><div id="memberModal" class="loginGate hidden" role="dialog" aria-modal="true" aria-labelledby="memberProfileName"><div class="loginBox member-profile-shell">
+<div class="mp-top"><span>FKK · Mitgliederakte</span><button type="button" class="mp-close" aria-label="Akte schließen" onclick="closeMember()">×</button></div>
+<div class="mp-scroll"><div id="memberProfileHead"></div><div id="memberDetail"></div><div id="memberEdit" class="hidden"></div><div id="memberMessage" role="status" aria-live="polite"></div></div>
+<div class="mp-footer"><button class="btn" id="memberEditButton" type="button">✎ Bearbeiten</button><button class="btn gray" id="memberSpouseButton" type="button">💍 Ehepartner</button><button class="btn gray" id="memberBankButton" type="button">🏦 Bankverbindung</button><button class="btn hidden" id="memberSaveButton" type="button">✓ Speichern</button><button class="btn gray hidden" id="memberCancelButton" type="button">Abbrechen</button></div>
+</div></div>
 <div id="applicationModal" class="loginGate hidden" style="z-index:2000;background:rgba(0,0,0,.65)">
   <div class="loginBox" style="max-width:720px;width:min(92vw,720px);text-align:left">
     <button onclick="closeApplication()" style="float:right;border:0;background:transparent;font-size:24px;cursor:pointer">×</button>
@@ -490,7 +479,7 @@ async function loadDashboard(){
       card(ag.under_16,'Unter 16',pct(ag.under_16)+' % der Mitglieder')+card(ag.age_16_17,'16 bis unter 18',pct(ag.age_16_17)+' % der Mitglieder')+card(ag.adult_18_plus,'Ab 18',pct(ag.adult_18_plus)+' % der Mitglieder')+card(ag.unknown,'Alter unbekannt',pct(ag.unknown)+' % der Mitglieder')+'</div>'+
       '<h3 style="margin:8px 0">Haushalte</h3><div class="cards" style="margin:0">'+card(ms.spouse_households,'Ehepaare','verknüpfte Haushalte')+'</div>';
   }
-  const box=document.getElementById("dashboardBirthdays"),items=d.birthdays||[];
+  const box=document.getElementById("dashboardBirthdays"),items=d.birthdays||[];window.memberProfileBirthdays=items;
   if(box){
     box.innerHTML=items.length?items.map(function(b){
       const today=Number(b.days)===0;
@@ -757,10 +746,7 @@ function openMember(id){
   selectedMemberId=Number(id);
   const spouse=m.spouse_member_id?(window.portalMembers||[]).find(function(x){return Number(x.id)===Number(m.spouse_member_id);}):null;
   document.getElementById("memberMessage").textContent="";
-  document.getElementById("memberDetail").innerHTML=
-    (spouse?'<div class="note"><b>💍 Ehepaar-Akte</b><br>Beide Personen bleiben eigenständige Mitglieder und werden in der Mitgliederzahl einzeln gezählt. Die Akte zeigt beide Datensätze gemeinsam.</div>':'')+
-    memberRecordHtml(m,spouse?"Mitglied 1":"")+
-    (spouse?memberRecordHtml(spouse,"Ehepartner · "+spouse.first_name+" "+spouse.last_name):"");
+  renderMemberProfile(m,spouse);
   document.getElementById("memberEdit").innerHTML=
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
     memberField("mFirst","Vorname",m.first_name,"text")+memberField("mLast","Nachname",m.last_name,"text")+
@@ -773,6 +759,8 @@ function openMember(id){
   document.getElementById("mStatus").value=m.current_status||"Ungeklärt";document.getElementById("mGender").value=m.gender||"unknown";
   setMemberEdit(false);
   document.getElementById("memberModal").classList.remove("hidden");
+  document.querySelector("#memberModal .mp-scroll").scrollTop=0;
+  document.querySelector("#memberModal .mp-close").focus({preventScroll:true});
 }
 
 function showBankEditor(){
@@ -800,15 +788,20 @@ function memberField(id,label,value,type){
   return '<label>'+label+'<input id="'+id+'" type="'+type+'" value="'+esc(val(value))+'" style="width:100%;padding:10px;margin-top:5px"></label>';
 }
 function setMemberEdit(editing){
+  const allowed=memberProfileCanEdit();if(editing&&!allowed)return;
+  document.getElementById("memberMessage").textContent="";
   document.getElementById("memberDetail").classList.toggle("hidden",editing);
   document.getElementById("memberEdit").classList.toggle("hidden",!editing);
-  document.getElementById("memberEditButton").classList.toggle("hidden",editing);
+  document.getElementById("memberEditButton").classList.toggle("hidden",editing||!allowed);
+  document.getElementById("memberSpouseButton").classList.toggle("hidden",editing||!allowed);
+  document.getElementById("memberBankButton").classList.toggle("hidden",editing||!allowed);
+  document.querySelector("#memberModal .mp-footer").hidden=!allowed;
   document.getElementById("memberSaveButton").classList.toggle("hidden",!editing);
   document.getElementById("memberCancelButton").classList.toggle("hidden",!editing);
 }
-function closeMember(){document.getElementById("memberModal").classList.add("hidden");selectedMemberId=null}
+function closeMember(){document.getElementById("memberModal").classList.add("hidden");selectedMemberId=null;["memberDetail","memberProfileHead","memberEdit","memberMessage"].forEach(id=>document.getElementById(id).replaceChildren());}
 async function saveMember(){
-  if(!selectedMemberId)return;
+  if(!selectedMemberId||!memberProfileCanEdit())return;
   const body={first_name:document.getElementById("mFirst").value,last_name:document.getElementById("mLast").value,
     birth_date:document.getElementById("mBirth").value,gender:document.getElementById("mGender").value,phone:document.getElementById("mPhone").value,
     email:document.getElementById("mEmail").value,street:document.getElementById("mStreet").value,
