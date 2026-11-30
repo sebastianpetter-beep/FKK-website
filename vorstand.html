@@ -989,7 +989,7 @@ async function loadApplications(){
 function showApplication(id){
   const a=(window.portalApplications||[]).find(x=>x.id===id);if(!a)return;
   window.currentApplication=a;
-  const spouse=(a.spouse_first_name||a.spouse_last_name)?'<p><b>Ehepartner:</b> '+esc(((a.spouse_first_name||"")+" "+(a.spouse_last_name||"")).trim())+(a.spouse_birth_date?' · '+esc(fmtDate(a.spouse_birth_date)):'')+'</p>':'';
+  const spouse=(a.spouse_first_name||a.spouse_last_name)?'<p><b>Ehepartner:</b> '+esc(((a.spouse_first_name||"")+" "+(a.spouse_last_name||"")).trim())+(a.spouse_birth_date?' · '+esc(fmtDate(a.spouse_birth_date)):'')+'<br><b>Handynummer Ehepartner:</b> '+esc(a.spouse_phone||'–')+'</p>':'';
   document.getElementById("applicationDetail").innerHTML=
     '<p><b>'+esc(a.first_name+" "+a.last_name)+'</b></p>'+
     '<p><b>Antragsnummer:</b> '+esc(a.application_no)+' · <b>Eingang:</b> '+esc(fmtDate((a.submitted_at||"").slice(0,10)))+'</p>'+
