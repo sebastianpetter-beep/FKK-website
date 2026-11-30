@@ -1176,6 +1176,15 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
   setInterval(updateFkkThanksCountdown,1000);
 })();
 </script>
+<style id="tekath-sponsor-style">
+.tekath-sponsor{display:flex;align-items:center;gap:12px;justify-content:space-between;width:min(1180px,calc(100% - 28px));margin:12px auto;padding:12px 15px;border:1px solid #dfe9e2;border-radius:15px;background:#fff;color:#045323;box-shadow:0 4px 15px #123b260c;text-decoration:none}
+.tekath-sponsor-label{font-size:.68rem;font-weight:850;letter-spacing:.055em;line-height:1.3;min-width:0;flex:1}
+.tekath-sponsor-label small{display:block;font-weight:500;letter-spacing:0;color:#667069;font-size:.68rem;margin-top:4px}
+.tekath-sponsor img{display:block;width:clamp(104px,35vw,190px);height:auto;flex:none}
+.tekath-sponsor-arrow{font-size:1.2rem;font-weight:800}
+.tekath-sponsor:focus-visible{outline:3px solid #ffd51f;outline-offset:3px}
+@media(max-width:350px){.tekath-sponsor{gap:6px;padding:10px}.tekath-sponsor-label{font-size:.61rem}.tekath-sponsor-label small{font-size:.61rem}}
+</style>
 </head>
 <body class="mobile-site">
 <div id="top"></div>
@@ -1188,6 +1197,12 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
   </div>
 </div>
 <div class="carnival-strip"></div>
+<a class="tekath-sponsor" href="https://www.tekath.de/" target="_blank" rel="noopener noreferrer" aria-label="TEKATH – Hauptsponsor des FKK Wesel. Internetseite besuchen">
+  <span class="tekath-sponsor-label">UNSER HAUPTSPONSOR<small>Danke für eure Unterstützung!</small></span>
+  <img src="assets/tekath-wordmark.svg" alt="TEKATH" width="396" height="66">
+  <span class="tekath-sponsor-arrow" aria-hidden="true">↗</span>
+</a>
+
 
 
 <section class="fkk-seasonal-banner fkk-seasonal-christmas" aria-label="Weihnachtsgruss des FKK">
