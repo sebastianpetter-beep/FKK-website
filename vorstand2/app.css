@@ -1,0 +1,67 @@
+
+html.fkk-app{--bg:#f2f6f3;--gd:#07512c;scroll-padding-top:80px}
+html.fkk-app body{min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html.fkk-app .top{height:4px}
+html.fkk-app header{background:linear-gradient(115deg,#063d22,#087b35);padding-top:env(safe-area-inset-top,0px)}
+html.fkk-app .head{max-width:1440px;padding:16px 24px}
+html.fkk-app .brand img{background:white;border:2px solid #ffffff80}
+html.fkk-app .user{display:flex;align-items:center;gap:4px;flex-wrap:wrap;white-space:normal;font-size:13px}
+html.fkk-app .user button{min-height:32px;font-weight:700;padding:4px 6px}
+html.fkk-app .layout{max-width:1440px;grid-template-columns:245px minmax(0,1fr);gap:24px}
+html.fkk-app .layout>aside{border:1px solid #dce8df;box-shadow:0 5px 22px #163c260a}
+html.fkk-app .layout>aside nav button{font-size:14px;min-height:44px;line-height:1.35}
+html.fkk-app .hero{border-radius:22px;box-shadow:0 10px 24px #07512c19}
+html.fkk-app .card,html.fkk-app .panel{border:1px solid #dfe8e1;box-shadow:0 3px 14px #163c2608;min-width:0}
+html.fkk-app .cards>.card{min-height:100px}
+html.fkk-app .cards>.card strong{font-variant-numeric:tabular-nums}
+html.fkk-app .btn{min-height:42px;white-space:normal;line-height:1.25}
+html.fkk-app :is(input,select,textarea){max-width:100%}
+html.fkk-app .loginBox{max-height:calc(100dvh - 32px);overflow:auto}
+html.fkk-app .loginBox input{font-size:16px}
+.fkk-app-install{border:1px solid #cbded0;background:#eff7f1;color:#07512c;border-radius:12px;padding:12px;font-weight:750;cursor:pointer;min-height:44px}
+#fkkInstallHelp{font-size:13px;color:#40584a;line-height:1.5;margin-top:10px;text-align:left}
+.fkk-app-quick{margin:16px 0 4px}
+.fkk-app-quick h2{font-size:17px;margin:0 0 10px;color:#07512c}
+.fkk-app-quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:9px}
+.fkk-app-quick-grid button{border:1px solid #dbe7de;background:#fff;box-shadow:0 2px 8px #163c2608;border-radius:15px;padding:13px 10px;min-height:76px;text-align:left;color:#23422e;cursor:pointer;display:flex;flex-direction:column;gap:7px;font:inherit;font-weight:750;overflow-wrap:anywhere}
+.fkk-symbol{font-size:23px;line-height:1.1}.fkk-label{font-size:13px;line-height:1.25}
+#fkkBottom,#fkkMenuClose,#fkkMenuShade{display:none}
+#fkkNetwork{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:480px;margin:auto;background:#fff5d9;color:#674b00;padding:12px;border:1px solid #ecd78f;border-radius:12px;z-index:300;text-align:center;font-size:13px}
+html.fkk-app :focus-visible{outline:3px solid #e5b900;outline-offset:2px}
+@media(max-width:900px){
+html.fkk-app .head,html.fkk-app.device-mobile .head{padding:12px 14px;align-items:center;gap:8px}
+html.fkk-app .brand b{font-size:15px}html.fkk-app .brand small{font-size:11px}html.fkk-app .brand img{width:42px;height:42px}
+html.fkk-app .user,html.fkk-app.device-mobile .user{font-size:11px;padding:5px 7px;max-width:45%;justify-content:flex-end}
+html.fkk-app .user button{font-size:11px;min-height:30px}
+html.fkk-app .layout,html.fkk-app.device-mobile .layout{display:block;width:100%;padding:0 12px calc(100px + env(safe-area-inset-bottom,0px));margin:12px 0 0}
+html.fkk-app .layout>main{width:100%;min-width:0;max-width:100%;overflow:visible}
+html.fkk-app .layout>aside,html.fkk-app.device-mobile .layout>aside{display:none;position:fixed;inset:auto 0 0;z-index:210;max-height:calc(100dvh - 55px - env(safe-area-inset-top,0px));overflow:auto;margin:0;padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;box-shadow:0 -20px 80px #0003}
+html.fkk-app.fkk-menu-open .layout>aside{display:block}
+html.fkk-app.fkk-menu-open #fkkMenuShade{display:block;position:fixed;inset:0;background:#09241999;z-index:205;border:0}
+html.fkk-app #fkkMenuClose{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 4px 14px;border:0;background:transparent;font-size:17px;font-weight:800;color:#07512c}
+html.fkk-app .layout>aside nav,html.fkk-app.device-mobile .layout>aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}
+html.fkk-app .layout>aside nav button,html.fkk-app.device-mobile .layout>aside nav button{min-width:0;width:100%;white-space:normal;text-align:left;font-size:13px;min-height:52px;padding:10px;border:1px solid #e1eae3}
+html.fkk-app #fkkBottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fffffff5;backdrop-filter:blur(15px);border-top:1px solid #dce8df;padding:5px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:3px}
+html.fkk-app #fkkBottom button{flex:1 1 0;min-width:0;border:0;border-radius:12px;background:transparent;color:#52665a;font:inherit;font-weight:700;padding:7px 2px;min-height:53px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}
+html.fkk-app #fkkBottom button span:first-child{font-size:22px;line-height:1}
+html.fkk-app #fkkBottom button.active{background:#e4f4e9;color:#07512c}
+html.fkk-app .hero,html.fkk-app.device-mobile .hero{padding:20px 17px}
+html.fkk-app .hero h1,html.fkk-app.device-mobile .hero h1{font-size:clamp(23px,5.5vw,31px);line-height:1.13}
+html.fkk-app .cards,html.fkk-app.device-mobile .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+html.fkk-app .cards>.card{padding:14px 11px;min-height:94px}
+html.fkk-app .cards>.card strong{font-size:26px}html.fkk-app .cards>.card span{font-size:12px}
+html.fkk-app .panel,html.fkk-app.device-mobile .panel{margin-top:12px;padding:14px;border-radius:16px;min-width:0}
+html.fkk-app .panel h2{font-size:18px}
+html.fkk-app .toolbar,html.fkk-app .toolbar>*{min-width:0}
+html.fkk-app :is(input,select,textarea):not([type=checkbox]):not([type=radio]){font-size:16px!important}
+html.fkk-app .formgrid{grid-template-columns:minmax(0,1fr)!important}
+html.fkk-app .panel :is(img,iframe){max-width:100%}
+html.fkk-app .tablewrap{max-width:100%}
+html.fkk-app .quick-edit-wrap{overflow-x:auto!important}
+html.fkk-app .quick-edit-wrap input,html.fkk-app .quick-edit-wrap select{max-width:none}
+html.fkk-app .fkk-app-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.fkk-app .loginBox{width:min(430px,100%);max-height:calc(100dvh - 32px)}
+}
+@media(min-width:901px) and (max-width:1200px){html.fkk-app .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#fkkBottom[hidden],#fkkInstall[hidden],#fkkInstallHelp[hidden],#fkkBottom .hidden{display:none!important}
+@media print{#fkkBottom,#fkkMenuShade,#fkkMenuClose,#fkkNetwork,.fkk-app-quick,.fkk-app-install{display:none!important}}

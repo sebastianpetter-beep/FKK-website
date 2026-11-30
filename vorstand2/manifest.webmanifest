@@ -1,0 +1,38 @@
+{
+  "id": "/vorstand2/",
+  "name": "FKK Vorstandszentrale",
+  "short_name": "FKK Vorstand",
+  "description": "Interne Vorstandszentrale des Feldmarker Karnevalskomitees",
+  "lang": "de",
+  "start_url": "/vorstand2/",
+  "scope": "/vorstand2/",
+  "display": "standalone",
+  "background_color": "#f2f6f3",
+  "theme_color": "#063d22",
+  "icons": [
+    {
+      "src": "/vorstand2/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/vorstand2/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/vorstand2/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/fkk-logo.jpeg",
+      "sizes": "640x640",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
