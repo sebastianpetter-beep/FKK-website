@@ -1018,6 +1018,28 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
   setInterval(updateFkkThanksCountdown,1000);
 })();
 </script>
+<style id="fkk-banner-rotation-style">
+.fkk-banner-rotation{position:relative;isolation:isolate}
+.fkk-banner-rotation .fkk-banner-season{position:relative;z-index:0}
+.fkk-banner-sponsor{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;pointer-events:none;background:linear-gradient(110deg,#063d25 0%,#087b35 44%,#07552c 72%,#073d26 100%);color:#fff;border-bottom:4px solid #ffd51f;transition:opacity .85s ease,visibility 0s linear .85s;overflow:hidden}
+.fkk-banner-rotation[data-slide="sponsor"] .fkk-banner-sponsor{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .85s ease,visibility 0s}
+.fkk-banner-sponsor-link{display:flex;width:100%;height:100%;align-items:center;justify-content:center;color:#fff;text-decoration:none}
+.fkk-sponsor-inner{width:min(1400px,calc(100% - 100px));display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1.05fr) minmax(0,1fr);align-items:center;gap:35px;text-align:center}
+.fkk-sponsor-copy{min-width:0}
+.fkk-sponsor-kicker{font-size:.73rem;letter-spacing:.14em;color:#ffd51f;font-weight:900}
+.fkk-sponsor-copy h2{color:white;font-size:clamp(1.3rem,2.1vw,2rem);margin:6px 0;line-height:1.1}
+.fkk-sponsor-copy p{font-size:.91rem;color:#e7f5eb;margin:5px 0;line-height:1.4}
+.fkk-sponsor-logo{padding:18px 23px;background:#fff;border-radius:18px;box-shadow:0 8px 25px #002d1b40;border:1px solid #ffffffa0}
+.fkk-sponsor-logo img{display:block;width:100%;height:auto;max-width:396px;margin:auto}
+.fkk-sponsor-right strong{display:block;font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.35}
+.fkk-sponsor-visit{display:inline-block;margin-top:12px;color:#ffd51f;font-weight:800;font-size:.9rem}
+.fkk-banner-controls{position:absolute;right:9px;top:8px;z-index:2;display:flex;gap:5px}
+.fkk-banner-controls[hidden]{display:none}
+.fkk-banner-controls button{display:grid;place-items:center;width:30px;height:30px;padding:0;font-size:15px;font-weight:800;line-height:1;color:#fff;background:#0005;border:1px solid #ffffff50;border-radius:8px;cursor:pointer}
+.fkk-banner-controls button:focus-visible,.fkk-banner-sponsor-link:focus-visible{outline:3px solid #ffd51f;outline-offset:-3px}
+@media(max-width:850px){.fkk-sponsor-inner{width:calc(100% - 40px);grid-template-columns:1fr;gap:9px;max-width:420px}.fkk-sponsor-logo{width:min(72%,275px);margin:auto;padding:10px 15px;border-radius:13px}.fkk-sponsor-copy h2{font-size:1.3rem;margin:3px 0}.fkk-sponsor-copy p{font-size:.75rem;margin:3px 0}.fkk-sponsor-kicker{font-size:.59rem}.fkk-sponsor-right strong{font-size:.75rem}.fkk-sponsor-visit{margin-top:4px;font-size:.75rem}.fkk-banner-rotation .fkk-banner-season{min-height:194px}.fkk-banner-rotation .fkk-banner-season>section[aria-label]{min-height:194px}.fkk-banner-rotation .session-countdown{min-height:194px}}
+@media(prefers-reduced-motion:reduce){.fkk-banner-sponsor,.fkk-banner-rotation[data-slide="sponsor"] .fkk-banner-sponsor{transition:none}}
+</style>
 </head>
 <body>
 
@@ -1031,6 +1053,8 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
 <div class="carnival-strip"></div>
 
 
+<div id="fkkBannerRotation" class="fkk-banner-rotation" role="region" aria-label="Aktuelle Vereinsinformationen und Hauptsponsor">
+<div class="fkk-banner-season">
 <section class="fkk-seasonal-banner fkk-seasonal-christmas" aria-label="Weihnachtsgruss des FKK">
   <div class="fkk-seasonal-inner">
     <div class="fkk-seasonal-copy">
@@ -1085,6 +1109,21 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
   </div>
 </div>
 
+</div>
+<div class="fkk-banner-sponsor" aria-hidden="true" inert>
+  <a class="fkk-banner-sponsor-link" href="https://www.tekath.de/" target="_blank" rel="noopener noreferrer" aria-label="TEKATH, unser Hauptsponsor. Internetseite besuchen">
+    <div class="fkk-sponsor-inner">
+      <div class="fkk-sponsor-copy"><div class="fkk-sponsor-kicker">GEMEINSAM FÜR WESEL</div><h2>Unser Hauptsponsor</h2><p>Danke, TEKATH, für eure Unterstützung!</p></div>
+      <div class="fkk-sponsor-logo"><img src="assets/tekath-wordmark.svg" alt="TEKATH" width="396" height="66"></div>
+      <div class="fkk-sponsor-copy fkk-sponsor-right"><strong>Starke Partner. Jecke Gemeinschaft.</strong><span class="fkk-sponsor-visit">www.tekath.de ↗</span></div>
+    </div>
+  </a>
+</div>
+<div class="fkk-banner-controls" hidden>
+<button type="button" id="fkkBannerNext" aria-label="Zum Hauptsponsor wechseln" title="Banner wechseln">⇄</button>
+<button type="button" id="fkkBannerPause" aria-label="Automatischen Bannerwechsel pausieren" title="Bannerwechsel pausieren">Ⅱ</button>
+</div>
+</div>
 <header>
   <nav class="nav">
     <a class="brand" href="#start">
@@ -1750,5 +1789,31 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 
+<script id="fkk-banner-rotation-script">
+(function(){
+ const root=document.getElementById("fkkBannerRotation");
+ const season=root.querySelector(".fkk-banner-season"),sponsor=root.querySelector(".fkk-banner-sponsor"),controls=root.querySelector(".fkk-banner-controls"),next=document.getElementById("fkkBannerNext"),pause=document.getElementById("fkkBannerPause");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let current="season",timer=null,paused=reduced.matches,hover=false,focus=false;
+ function show(which){
+   current=which;root.dataset.slide=which;
+   const active=which==="sponsor";
+   season.inert=active;season.setAttribute("aria-hidden",String(active));
+   sponsor.inert=!active;sponsor.setAttribute("aria-hidden",String(!active));
+   next.setAttribute("aria-label",active?"Zum Vereinsbanner wechseln":"Zum Hauptsponsor wechseln");
+ }
+ function updatePause(){pause.textContent=paused?"▶":"Ⅱ";pause.setAttribute("aria-label",paused?"Automatischen Bannerwechsel starten":"Automatischen Bannerwechsel pausieren");pause.title=pause.getAttribute("aria-label");}
+ function schedule(){clearTimeout(timer);if(paused||hover||focus||document.hidden)return;timer=setTimeout(()=>{show(current==="season"?"sponsor":"season");schedule();},current==="season"?10000:6000);}
+ controls.hidden=false;show("season");updatePause();schedule();
+ next.addEventListener("click",()=>{show(current==="season"?"sponsor":"season");schedule();});
+ pause.addEventListener("click",()=>{paused=!paused;updatePause();schedule();});
+ root.addEventListener("mouseenter",()=>{hover=true;schedule();});
+ root.addEventListener("mouseleave",()=>{hover=false;schedule();});
+ root.addEventListener("focusin",()=>{focus=true;schedule();});
+ root.addEventListener("focusout",e=>{if(!root.contains(e.relatedTarget)){focus=false;schedule();}});
+ document.addEventListener("visibilitychange",schedule);
+ if(reduced.addEventListener)reduced.addEventListener("change",e=>{if(e.matches){paused=true;updatePause();schedule();}});
+})();
+</script>
 </body>
 </html>
