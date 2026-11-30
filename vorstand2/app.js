@@ -71,3 +71,37 @@ const cash=document.getElementById("salescash");
 let wasActive=false;
 if(cash)new MutationObserver(()=>{const active=cash.classList.contains("active");if(active&&!wasActive&&typeof cashLoad==="function"){const button=document.querySelector('nav button[data-page="salescash"]');if(button&&!button.classList.contains("hidden")&&document.getElementById("loginGate").classList.contains("hidden"))cashLoad();}wasActive=active;}).observe(cash,{attributes:true,attributeFilter:["class"]});
 })();
+
+/* App 1.3 communication tabs, search and counters. All existing sending handlers stay intact. */
+(function(){
+"use strict";
+const root=document.getElementById("communication");if(!root)return;
+const tabs=Array.from(root.querySelectorAll("[data-com-tab]"));
+function show(channel,focus){
+ tabs.forEach(t=>{const on=t.dataset.comTab===channel;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
+ root.querySelectorAll("[data-com-panel]").forEach(p=>p.hidden=p.dataset.comPanel!==channel);
+}
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>show(t.dataset.comTab,false));t.addEventListener("keydown",e=>{let idx;if(e.key==="ArrowRight")idx=(i+1)%tabs.length;else if(e.key==="ArrowLeft")idx=(i+tabs.length-1)%tabs.length;else if(e.key==="Home")idx=0;else if(e.key==="End")idx=tabs.length-1;else return;e.preventDefault();show(tabs[idx].dataset.comTab,true);});});
+const target=document.getElementById("mailTarget");
+const targets=Array.from(root.querySelectorAll("[data-com-target]"));
+function syncTarget(){targets.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.comTarget===target.value)));}
+targets.forEach(b=>b.addEventListener("click",()=>{target.value=b.dataset.comTarget;target.dispatchEvent(new Event("change",{bubbles:true}));}));
+target.addEventListener("change",syncTarget);syncTarget();
+function counter(field,id,max){const el=document.getElementById(field),out=document.getElementById(id);const sync=()=>{const value=el.value.length+" / "+max;if(out.textContent!==value)out.textContent=value;};el.addEventListener("input",sync);sync();return sync;}
+const emailCount=counter("mailMessage","comEmailCount",5000),waCount=counter("whatsappMessage","comWhatsappCount",4000);
+new MutationObserver(emailCount).observe(document.getElementById("mailResult"),{childList:true,subtree:true,characterData:true});
+function addSearch(selectId){
+ const select=document.getElementById(selectId),box=document.createElement("div"),input=document.createElement("input"),results=document.createElement("div");
+ box.className="com-member-search";input.type="search";input.placeholder="Mitglied nach Namen suchen …";input.setAttribute("aria-label","Mitglied nach Namen suchen");input.autocomplete="off";results.className="com-member-matches";results.hidden=true;box.append(input,results);select.parentNode.insertBefore(box,select);
+ const normalize=v=>String(v).toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ function search(){
+  const q=normalize(input.value.trim());results.replaceChildren();results.hidden=!q;if(!q)return;
+  const words=q.split(/\s+/),matches=Array.from(select.options).filter(o=>o.value&&words.every(w=>normalize(o.textContent).includes(w)));
+  matches.slice(0,8).forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o.textContent;b.addEventListener("click",()=>{select.value=o.value;select.dispatchEvent(new Event("change",{bubbles:true}));input.value="";search();select.focus();});results.append(b);});
+  if(!matches.length||matches.length>8){const tip=document.createElement("small");tip.textContent=matches.length?"Weitere Treffer – Suche präzisieren.":"Kein passendes Mitglied gefunden.";results.append(tip);}
+ }
+ input.addEventListener("input",search);input.addEventListener("keydown",e=>{if(e.key==="Escape"){input.value="";search();}});
+ new MutationObserver(()=>{if(input.value)search();}).observe(select,{childList:true,subtree:true});
+}
+["mailSingle","whatsappMember","smsMember"].forEach(addSearch);
+})();
