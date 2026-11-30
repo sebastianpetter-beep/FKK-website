@@ -33,3 +33,41 @@ installState();
 const net=document.getElementById("fkkNetwork");function connection(){net.classList.toggle("hidden",navigator.onLine);}window.addEventListener("online",connection);window.addEventListener("offline",connection);connection();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/vorstand2/sw.js",{scope:"/vorstand2/"}).catch(e=>console.warn("FKK PWA:",e));
 })();
+
+/* App 1.1 table enhancer. Keeps live DOM nodes and original event handlers. */
+(function(){
+"use strict";
+const main=document.querySelector(".layout>main");
+if(!main)return;
+const boxes=new WeakMap();
+function refresh(box){
+ const sc=box.sc,overflow=sc.scrollWidth-sc.clientWidth;
+ box.hint.hidden=overflow<=2||sc.clientWidth===0;
+ if(overflow>2&&sc.clientWidth>0){const width=Math.min(66,Math.max(8,66*sc.clientWidth/sc.scrollWidth));box.thumb.style.width=width+"px";box.thumb.style.transform="translateX("+Math.max(0,Math.min(66-width,(66-width)*sc.scrollLeft/overflow))+"px)";}
+}
+const ro="ResizeObserver" in window?new ResizeObserver(entries=>entries.forEach(e=>{const box=boxes.get(e.target);if(box)refresh(box);})):null;
+function enhance(table){
+ if(table.closest(".rights-desktop")||table.classList.contains("fkk-app-table"))return;
+ const parent=table.parentElement;if(!parent)return;
+ const count=table.tHead?.rows[0]?.cells.length||table.rows[0]?.cells.length||4;
+ table.classList.add("fkk-app-table");
+ table.style.setProperty("--fkk-table-width",Math.max(400,count*105)+"px");
+ if(table.closest("#members,#salescash,#memberQuickEdit,#ceremonies"))table.classList.add("fkk-table-pinned");
+ if(parent.matches(".tablewrap,#cashProducts,#cashArticleReport"))parent.classList.add("fkk-table-host");
+ const shell=document.createElement("div"),hint=document.createElement("div"),sc=document.createElement("div");
+ shell.className="fkk-table-shell";hint.className="fkk-table-hint";hint.hidden=true;
+ hint.innerHTML='<span>↔ Seitlich wischen für weitere Spalten</span><span class="fkk-table-track" aria-hidden="true"><span class="fkk-table-thumb"></span></span>';
+ sc.className="fkk-table-scroll";sc.tabIndex=0;sc.setAttribute("role","region");sc.setAttribute("aria-label","Horizontal scrollbare Tabelle");
+ parent.insertBefore(shell,table);shell.append(hint,sc);sc.append(table);
+ const box={sc,hint,thumb:hint.querySelector(".fkk-table-thumb")};boxes.set(sc,box);boxes.set(table,box);
+ sc.addEventListener("scroll",()=>refresh(box),{passive:true});if(ro){ro.observe(sc);ro.observe(table);}refresh(box);
+}
+let queued=false;
+function scan(){queued=false;main.querySelectorAll("table").forEach(enhance);main.querySelectorAll(".fkk-table-scroll").forEach(sc=>{const box=boxes.get(sc);if(box)refresh(box);});}
+function queue(){if(!queued){queued=true;requestAnimationFrame(scan);}}
+new MutationObserver(queue).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+window.addEventListener("resize",queue);scan();
+const cash=document.getElementById("salescash");
+let wasActive=false;
+if(cash)new MutationObserver(()=>{const active=cash.classList.contains("active");if(active&&!wasActive&&typeof cashLoad==="function"){const button=document.querySelector('nav button[data-page="salescash"]');if(button&&!button.classList.contains("hidden")&&document.getElementById("loginGate").classList.contains("hidden"))cashLoad();}wasActive=active;}).observe(cash,{attributes:true,attributeFilter:["class"]});
+})();

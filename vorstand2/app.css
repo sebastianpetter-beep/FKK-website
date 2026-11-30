@@ -65,3 +65,43 @@ html.fkk-app .loginBox{width:min(430px,100%);max-height:calc(100dvh - 32px)}
 @media(min-width:901px) and (max-width:1200px){html.fkk-app .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #fkkBottom[hidden],#fkkInstall[hidden],#fkkInstallHelp[hidden],#fkkBottom .hidden{display:none!important}
 @media print{#fkkBottom,#fkkMenuShade,#fkkMenuClose,#fkkNetwork,.fkk-app-quick,.fkk-app-install{display:none!important}}
+
+/* App 1.1: real tables, independent horizontal scrolling, no card conversion. */
+@media screen {
+html.fkk-app .fkk-table-shell{min-width:0;max-width:100%;margin:9px 0 14px}
+html.fkk-app .fkk-table-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 6px;color:#4f6b58;font-size:11px;font-weight:650}
+html.fkk-app .fkk-table-hint[hidden]{display:none!important}
+html.fkk-app .fkk-table-hint span:first-child{display:flex;align-items:center;gap:5px}
+html.fkk-app .fkk-table-track{height:4px;width:66px;border-radius:10px;background:#e0ebe3;overflow:hidden;flex:none}
+html.fkk-app .fkk-table-thumb{height:4px;background:#4b9362;border-radius:10px;min-width:8px;display:block}
+html.fkk-app .fkk-table-scroll{max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden;border:1px solid #dce7df;border-radius:12px;background:#fff;scrollbar-width:thin;scrollbar-color:#83af90 #edf3ee;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+html.fkk-app .fkk-table-scroll::-webkit-scrollbar{height:7px}
+html.fkk-app .fkk-table-scroll::-webkit-scrollbar-thumb{background:#83af90;border-radius:10px}
+html.fkk-app .fkk-table-scroll::-webkit-scrollbar-track{background:#edf3ee}
+html.fkk-app .fkk-table-scroll>table.fkk-app-table{display:table!important;width:100%!important;min-width:var(--fkk-table-width,520px)!important;border-collapse:separate;border-spacing:0;margin:0!important;table-layout:auto}
+html.fkk-app .fkk-table-scroll>table.quick-edit-table{min-width:1750px!important;width:max-content!important}
+html.fkk-app .fkk-app-table>thead{display:table-header-group!important}
+html.fkk-app .fkk-app-table>tbody{display:table-row-group!important}
+html.fkk-app .fkk-app-table>tfoot{display:table-footer-group!important}
+html.fkk-app .fkk-app-table tr{display:table-row!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+html.fkk-app .fkk-app-table :is(th,td){display:table-cell!important;width:auto!important;padding:10px 12px!important;border:0!important;border-bottom:1px solid #e5ede7!important;vertical-align:middle;font-size:13px;line-height:1.35;white-space:nowrap;overflow-wrap:normal;background:#fff}
+html.fkk-app .fkk-app-table thead th{background:#e8f2eb;color:#174b2a;font-size:11px;font-weight:800;letter-spacing:.025em;text-transform:none}
+html.fkk-app .fkk-app-table tbody tr:nth-child(even)>td{background:#f7faf8}
+html.fkk-app .fkk-app-table tbody tr:last-child>:is(td,th){border-bottom:0!important}
+html.fkk-app .fkk-app-table tbody th{background:#eaf4ed;color:#07512c;font-weight:800}
+html.fkk-app .fkk-app-table :is(th,td) .btn{width:auto!important;min-width:0;min-height:36px;margin:2px 0!important;padding:7px 10px;font-size:12px;white-space:nowrap}
+html.fkk-app .fkk-app-table .empty{white-space:normal;text-align:center;padding:20px!important}
+html.fkk-app .fkk-app-table input[type=checkbox]{width:23px;height:23px;accent-color:var(--g)}
+html.fkk-app .fkk-table-pinned tr>:first-child:not([colspan]){position:sticky;left:0;z-index:1;box-shadow:3px 0 5px -3px #163c2640;max-width:170px;min-width:110px;white-space:normal;overflow-wrap:anywhere}
+html.fkk-app .fkk-table-pinned thead tr>:first-child{z-index:2;background:#e8f2eb}
+html.fkk-app .tablewrap.fkk-table-host,html.fkk-app #cashProducts.fkk-table-host,html.fkk-app #cashArticleReport.fkk-table-host{overflow:visible!important;max-width:100%;min-width:0}
+html.fkk-app .ceremony-desktop.fkk-table-host{display:block!important}
+html.fkk-app .ceremony-mobile{display:none!important}
+html.fkk-app .fkk-app-table .missing-info:is(:focus,:focus-within,:hover) .missing-tooltip{display:block;position:static;transform:none;max-width:190px;width:auto;white-space:normal;box-shadow:none;margin-top:5px;padding:6px 8px;overflow-wrap:anywhere}
+}
+@media screen and (max-width:900px){
+html.fkk-app .fkk-table-shell{margin-inline:-5px}
+html.fkk-app .fkk-app-table :is(th,td){padding:9px 10px!important;font-size:12px}
+html.fkk-app .fkk-app-table thead th{font-size:11px}
+html.fkk-app .fkk-table-pinned tr>:first-child:not([colspan]){max-width:145px;min-width:105px}
+}
