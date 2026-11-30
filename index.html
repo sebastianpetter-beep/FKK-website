@@ -1039,6 +1039,12 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
 .fkk-banner-controls button:focus-visible,.fkk-banner-sponsor-link:focus-visible{outline:3px solid #ffd51f;outline-offset:-3px}
 @media(max-width:850px){.fkk-sponsor-inner{width:calc(100% - 40px);grid-template-columns:1fr;gap:9px;max-width:420px}.fkk-sponsor-logo{width:min(72%,275px);margin:auto;padding:10px 15px;border-radius:13px}.fkk-sponsor-copy h2{font-size:1.3rem;margin:3px 0}.fkk-sponsor-copy p{font-size:.75rem;margin:3px 0}.fkk-sponsor-kicker{font-size:.59rem}.fkk-sponsor-right strong{font-size:.75rem}.fkk-sponsor-visit{margin-top:4px;font-size:.75rem}.fkk-banner-rotation .fkk-banner-season{min-height:194px}.fkk-banner-rotation .fkk-banner-season>section[aria-label]{min-height:194px}.fkk-banner-rotation .session-countdown{min-height:194px}}
 @media(prefers-reduced-motion:reduce){.fkk-banner-sponsor,.fkk-banner-rotation[data-slide="sponsor"] .fkk-banner-sponsor{transition:none}}
+
+/* Staggered directional banner choreography; only the existing desktop banner. */
+.fkk-banner-rotation{overflow:hidden}
+.fkk-banner-rotation[data-slide="sponsor"] .fkk-banner-season :is(.session-regent,.session-countdown-copy,.fkk-seasonal-copy,.fkk-advent-wreath,.fkk-thanks-person){visibility:hidden}
+.fkk-banner-rotation:not([data-slide="sponsor"]) .fkk-sponsor-inner{visibility:hidden}
+.fkk-banner-controls button:disabled{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -1794,7 +1800,8 @@ document.addEventListener('DOMContentLoaded', function(){
  const root=document.getElementById("fkkBannerRotation");
  const season=root.querySelector(".fkk-banner-season"),sponsor=root.querySelector(".fkk-banner-sponsor"),controls=root.querySelector(".fkk-banner-controls"),next=document.getElementById("fkkBannerNext"),pause=document.getElementById("fkkBannerPause");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- let current="season",timer=null,paused=reduced.matches,hover=false,focus=false;
+ let current="season",timer=null,paused=reduced.matches,hover=false,focus=false,busy=false,activeAnimations=[];
+ const duration=690,stagger=135;
  function show(which){
    current=which;root.dataset.slide=which;
    const active=which==="sponsor";
@@ -1802,17 +1809,56 @@ document.addEventListener('DOMContentLoaded', function(){
    sponsor.inert=!active;sponsor.setAttribute("aria-hidden",String(!active));
    next.setAttribute("aria-label",active?"Zum Vereinsbanner wechseln":"Zum Hauptsponsor wechseln");
  }
+ function items(which){
+   const host=which==="sponsor"?sponsor:season;
+   const selector=which==="sponsor"?".fkk-sponsor-copy:not(.fkk-sponsor-right) > *, .fkk-sponsor-logo, .fkk-sponsor-right > *":".session-regent, .session-countdown-copy > *, .fkk-seasonal-copy > *, .fkk-advent-wreath, .fkk-thanks-person";
+   return Array.from(host.querySelectorAll(selector)).filter(el=>el.getClientRects().length&&el.getBoundingClientRect().width>0).sort((a,b)=>{
+     const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();
+     return Math.abs(x.left-y.left)>12?x.left-y.left:x.top-y.top;
+   });
+ }
+ function motion(which,entering){
+   if(reduced.matches||!Element.prototype.animate)return Promise.resolve([]);
+   const bounds=root.getBoundingClientRect();
+   const animations=items(which).map((el,i)=>{
+     const box=el.getBoundingClientRect();
+     const distance=entering?Math.max(150,bounds.right-box.left+25):Math.max(150,box.right-bounds.left+25);
+     const rest={transform:"translateX(0px)",opacity:1};
+     const away={transform:"translateX("+(entering?distance:-distance)+"px)",opacity:0};
+     return el.animate(entering?[away,rest]:[rest,away],{duration,delay:i*stagger,easing:entering?"cubic-bezier(.16,1,.3,1)":"cubic-bezier(.55,.05,.85,.45)",fill:"both"});
+   });
+   activeAnimations=animations;
+   return Promise.allSettled(animations.map(a=>a.finished)).then(()=>animations);
+ }
+ function clear(animations){for(const a of animations)a.cancel();activeAnimations=[];}
+ async function change(){
+   if(busy)return;
+   busy=true;next.disabled=true;clearTimeout(timer);
+   const target=current==="season"?"sponsor":"season";
+   // Move each old object left, then reveal the new layer and bring each new object from the right.
+   try{
+     const outgoing=await motion(current,false);
+     show(target);
+     clear(outgoing);
+     const incoming=await motion(target,true);
+     clear(incoming);
+   }catch(e){
+     clear(activeAnimations);show(target);
+   }finally{
+     busy=false;next.disabled=false;schedule();
+   }
+ }
  function updatePause(){pause.textContent=paused?"▶":"Ⅱ";pause.setAttribute("aria-label",paused?"Automatischen Bannerwechsel starten":"Automatischen Bannerwechsel pausieren");pause.title=pause.getAttribute("aria-label");}
- function schedule(){clearTimeout(timer);if(paused||hover||focus||document.hidden)return;timer=setTimeout(()=>{show(current==="season"?"sponsor":"season");schedule();},current==="season"?10000:6000);}
+ function schedule(){clearTimeout(timer);if(paused||hover||focus||document.hidden||busy)return;timer=setTimeout(change,current==="season"?10000:6000);}
  controls.hidden=false;show("season");updatePause();schedule();
- next.addEventListener("click",()=>{show(current==="season"?"sponsor":"season");schedule();});
+ next.addEventListener("click",change);
  pause.addEventListener("click",()=>{paused=!paused;updatePause();schedule();});
  root.addEventListener("mouseenter",()=>{hover=true;schedule();});
  root.addEventListener("mouseleave",()=>{hover=false;schedule();});
  root.addEventListener("focusin",()=>{focus=true;schedule();});
  root.addEventListener("focusout",e=>{if(!root.contains(e.relatedTarget)){focus=false;schedule();}});
  document.addEventListener("visibilitychange",schedule);
- if(reduced.addEventListener)reduced.addEventListener("change",e=>{if(e.matches){paused=true;updatePause();schedule();}});
+ if(reduced.addEventListener)reduced.addEventListener("change",e=>{if(e.matches){paused=true;activeAnimations.forEach(a=>a.finish());updatePause();schedule();}});
 })();
 </script>
 </body>
