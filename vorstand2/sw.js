@@ -1,5 +1,5 @@
-const CACHE="fkk-vorstand2-static-v8";
-const PUBLIC=["/vorstand2/offline.html","/vorstand2/app.css","/vorstand2/app.js","/vorstand2/manifest.webmanifest","/vorstand2/icon-192.svg","/vorstand2/icon-512.svg","/vorstand2/icon-maskable.svg","/assets/fkk-logo.jpeg"];
+const CACHE="fkk-vorstand2-static-v9";
+const PUBLIC=["/vorstand2/offline.html","/vorstand2/app.css","/vorstand2/app.js","/vorstand2/club-mail.js","/vorstand2/manifest.webmanifest","/vorstand2/icon-192.svg","/vorstand2/icon-512.svg","/vorstand2/icon-maskable.svg","/assets/fkk-logo.jpeg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PUBLIC)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("fkk-vorstand2-static-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==self.location.origin)return;if(r.mode==="navigate"&&u.pathname.startsWith("/vorstand2/")){e.respondWith(fetch(r,{cache:"no-store"}).catch(()=>caches.match("/vorstand2/offline.html")));return;}if(!u.search&&PUBLIC.includes(u.pathname))e.respondWith(fetch(r,{cache:"no-cache"}).catch(()=>caches.match(r)));});
