@@ -1197,27 +1197,6 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
 </header>
 
 <div id="start">
-<section class="jubilee-home" id="jubileeHome" aria-labelledby="jubileeHomeTitle">
-  <a class="jubilee-home-image" href="kostuemsitzung.html" aria-label="Alle Informationen zur großen Kostümsitzung 2027">
-    <img src="assets/kostuemsitzung-vorschau-v2.jpg" width="1200" height="630" alt="77 Jahre FKK – Große Kostümsitzung am 9. Januar 2027 mit Dörmakar live" fetchpriority="high">
-  </a>
-  <div class="jubilee-home-copy">
-    <div class="jubilee-home-kicker">Das nächste große Highlight</div>
-    <h2 id="jubileeHomeTitle">77 Jahre FKK <span>Große Kostümsitzung</span></h2>
-    <p class="jubilee-home-facts"><strong>Samstag, 09. Januar 2027</strong> · Tanzhaus Wesel<br>Einlass 18:00 Uhr · Beginn 19:11 Uhr<br><strong>16 € pro Person</strong> · freie Platzwahl</p>
-    <p class="jubilee-home-description">Kostüm an, Alltag aus! Feiert mit uns unser Jubiläum – mit Dörmakar live, Tanzgarden und einem tollen karnevalistischen Programm.</p>
-    <div class="jubilee-home-actions">
-      <a class="btn btn-primary" href="kostuemsitzung.html#tickets">Jetzt Tickets sichern</a>
-      <a class="btn btn-outline" href="kostuemsitzung.html">Programm entdecken</a>
-    </div>
-  </div>
-</section>
-<script>
-  // Den Veranstaltungshinweis nach der Sitzungsnacht automatisch ausblenden.
-  if (Date.now() >= Date.parse("2027-01-10T06:00:00+01:00")) {
-    document.getElementById("jubileeHome").hidden = true;
-  }
-</script>
 <section class="hero">
   <div class="carnival-confetti">
     <span class="confetti-piece"></span><span class="confetti-piece"></span>
@@ -1268,6 +1247,28 @@ html[data-fkk-season="thanks"] .fkk-seasonal-thanks{display:block}
   </div>
 </div>
 
+
+<section class="jubilee-home" id="jubileeHome" aria-labelledby="jubileeHomeTitle">
+  <a class="jubilee-home-image" href="kostuemsitzung.html" aria-label="Alle Informationen zur großen Kostümsitzung 2027">
+    <img src="assets/kostuemsitzung-vorschau-v2.jpg" width="1200" height="630" alt="77 Jahre FKK – Große Kostümsitzung am 9. Januar 2027 mit Dörmakar live" fetchpriority="high">
+  </a>
+  <div class="jubilee-home-copy">
+    <div class="jubilee-home-kicker">Das nächste große Highlight</div>
+    <h2 id="jubileeHomeTitle">77 Jahre FKK <span>Große Kostümsitzung</span></h2>
+    <p class="jubilee-home-facts"><strong>Samstag, 09. Januar 2027</strong> · Tanzhaus Wesel<br>Einlass 18:00 Uhr · Beginn 19:11 Uhr<br><strong>16 € pro Person</strong> · freie Platzwahl</p>
+    <p class="jubilee-home-description">Kostüm an, Alltag aus! Feiert mit uns unser Jubiläum – mit Dörmakar live, Tanzgarden und einem tollen karnevalistischen Programm.</p>
+    <div class="jubilee-home-actions">
+      <a class="btn btn-primary" href="kostuemsitzung.html#tickets">Jetzt Tickets sichern</a>
+      <a class="btn btn-outline" href="kostuemsitzung.html">Programm entdecken</a>
+    </div>
+  </div>
+</section>
+<script>
+  // Den Veranstaltungshinweis nach der Sitzungsnacht automatisch ausblenden.
+  if (Date.now() >= Date.parse("2027-01-10T06:00:00+01:00")) {
+    document.getElementById("jubileeHome").hidden = true;
+  }
+</script>
 
 <section class="charity-home-teaser" id="charity" aria-labelledby="charityHomeTitle">
   <div class="charity-home-inner">
