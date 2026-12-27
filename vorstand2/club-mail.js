@@ -23,12 +23,36 @@
   const manualBlocked=c=>!!(c.manual_blocked||(!c.allowed&&c.permission_at&&c.permission_note));
   const blocked=c=>!!c.blocked||manualBlocked(c);
   const allowed=c=>emailValid(c)&&!blocked(c);
+  function problemReason(c){
+    const reasons=[];
+    if(c.unsubscribed||(c.blocked&&!manualBlocked(c)))reasons.push('Abgemeldet');
+    else if(blocked(c))reasons.push('Empfänger gesperrt');
+    if(!c.email||!String(c.email).trim())reasons.push('Keine E-Mail-Adresse hinterlegt');
+    else if(!emailValid(c))reasons.push('Ungültige E-Mail-Adresse');
+    return reasons.join(' · ');
+  }
+
   $('cmStatus').innerHTML='<option value="">Alle Kontakte</option><option value="eligible">Versandbereit</option><option value="review">Adresse prüfen</option><option value="missing">E-Mail fehlt / ungültig</option><option value="blocked">Gesperrt / abgemeldet</option>';
   $('cmGrant').textContent='Sperre aufheben';$('cmGrant').hidden=true;
   $('cmRevoke').textContent='Empfänger sperren';
   $('cmSelect').textContent='Sichtbare geprüfte Adressen auswählen';
   $('cmRevoke').closest('.panel').querySelector(':scope > p.cm-note:last-child').textContent='Vereine auswählen und den Versand einmal bestätigen. Adressen mit „Prüfen“ bitte vorab kontrollieren. Abmeldungen und bewusst gesperrte Kontakte bleiben geschützt.';
   const sendHint=document.createElement('p');sendHint.className='cm-note';sendHint.setAttribute('role','status');$('cmStart').after(sendHint);
+  const issueBox=document.createElement('section');issueBox.id='cmSendIssues';issueBox.className='cm-send-issues';issueBox.setAttribute('aria-label','Nicht versandbereite Vereine');issueBox.hidden=true;sendHint.after(issueBox);
+  style.textContent+='#clubmail .cm-send-issues{margin-top:10px;padding:12px;border:1px solid #edc8c0;background:#fff8f6;border-radius:12px}#clubmail .cm-send-issues-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:#96312c}#clubmail .cm-send-issues-list{max-height:300px;overflow:auto}#clubmail .cm-send-issue{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #eddcd7;flex-wrap:wrap}#clubmail .cm-send-issue-text{min-width:0;flex:1 1 175px;overflow-wrap:anywhere}#clubmail .cm-send-issue-text b{display:block;color:#482b28;font-size:13px}#clubmail .cm-send-issue-text small{color:#5d5753}#clubmail .cm-send-issue-reason{font-weight:700;color:#96312c!important}#clubmail .cm-send-issue-actions{display:flex;gap:5px;flex-wrap:wrap}#clubmail .cm-send-issues button{font-size:12px;padding:6px 9px}';
+  function showIssues(rows){
+    issueBox.hidden=!rows.length;
+    if(!rows.length){issueBox.innerHTML='';return;}
+    issueBox.innerHTML=`<div class="cm-send-issues-title"><b>${rows.length} ${rows.length===1?'Kontakt verhindert':'Kontakte verhindern'} den Versand</b><button type="button" class="btn gray" data-cm-exclude-all ${!editable||running?'disabled':''}>Nur diese abwählen</button></div><div class="cm-send-issues-list">${rows.map(c=>`<div class="cm-send-issue"><div class="cm-send-issue-text"><b>${h(c.name)}${c.city?' · '+h(c.city):''}</b><small>${h(c.email||'Keine E-Mail-Adresse')}</small><small class="cm-send-issue-reason">${h(problemReason(c))}</small></div><div class="cm-send-issue-actions"><button type="button" class="btn gray" data-cm-issue-edit="${h(c.id)}" ${!editable||running?'disabled':''}>Bearbeiten</button><button type="button" class="btn gray" data-cm-exclude="${h(c.id)}" ${!editable||running?'disabled':''}>Abwählen</button></div></div>`).join('')}</div>`;
+  }
+  issueBox.addEventListener('click',e=>{
+    if(!editable||running)return;
+    const all=e.target.closest('[data-cm-exclude-all]'),one=e.target.closest('[data-cm-exclude]'),edit=e.target.closest('[data-cm-issue-edit]');
+    if(all){selectedRows().filter(c=>!allowed(c)).forEach(c=>selected.delete(c.id));render();}
+    else if(one){const c=contacts.find(c=>c.id===one.dataset.cmExclude);if(c&&!allowed(c)){selected.delete(c.id);render();}}
+    else if(edit){const c=contacts.find(c=>c.id===edit.dataset.cmIssueEdit);if(c)editContact(c);}
+  });
+
   const apiJson=async(path,body)=>{const r=await api(base+path,body===undefined?{}:{method:'POST',body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw Error(d.error||'Anfrage fehlgeschlagen (HTTP '+r.status+').');return d};
   const msg=(s,bad=false)=>{$('cmMessage').textContent=s;$('cmMessage').classList.toggle('cm-error',bad)};
   const selectedRows=()=>contacts.filter(c=>selected.has(c.id));
@@ -36,7 +60,7 @@
   const filtered=()=>{const q=normalize($('cmSearch').value.trim()),region=$('cmRegion').value,category=$('cmCategory').value,st=$('cmStatus').value;return contacts.filter(c=>(!q||normalize(c.name+' '+c.city+' '+(c.email||'')).includes(q))&&(!region||c.region===region)&&(!category||(c.category||categories[0])===category)&&(!st||(st==='eligible'?allowed(c):st==='missing'?!emailValid(c):st==='review'?!!c.review:st==='blocked'?blocked(c):true)));};
   function badge(c){if(c.unsubscribed||(c.blocked&&!manualBlocked(c)))return '<span class="cm-badge cm-red">Abgemeldet</span>';if(blocked(c))return '<span class="cm-badge cm-red">Gesperrt</span>';if(!emailValid(c))return '<span class="cm-badge cm-gray">E-Mail fehlt / ungültig</span>';if(c.review)return '<span class="cm-badge cm-amber">Prüfen</span>';return '<span class="cm-badge cm-green">Versandbereit</span>'}
   function count(){
-    const rows=selectedRows(),ready=rows.filter(allowed).length,review=rows.filter(c=>allowed(c)&&c.review).length;
+    const rows=selectedRows(),issues=rows.filter(c=>!allowed(c)),ready=rows.length-issues.length,review=rows.filter(c=>allowed(c)&&c.review).length;
     $('cmCount').textContent=`${rows.length} ausgewählt · ${ready} versandbereit`;
     $('cmTotal').textContent=contacts.length+' Vereine';$('cmReady').textContent=contacts.filter(allowed).length+' versandbereit';
     addButton.disabled=!editable||running;
@@ -45,7 +69,8 @@
     const unblock=rows.length&&rows.every(c=>manualBlocked(c)&&!c.unsubscribed&&emailValid(c));
     $('cmGrant').hidden=!unblock;$('cmGrant').disabled=!editable||running||!unblock;
     $('cmRevoke').disabled=!editable||running||!rows.length||rows.some(blocked);
-    sendHint.textContent=running?'Versand läuft …':!editable?'Keine Schreibberechtigung.':!rows.length?'Bitte mindestens einen Verein auswählen.':rows.length!==ready?'Bitte gesperrte Kontakte oder Kontakte ohne gültige E-Mail abwählen.':!complete?'Bitte Betreff und HTML-Einladung einfügen.':review?`${review} ausgewählte Adresse(n) sind mit „Prüfen“ markiert. Bitte kontrollieren.`:'Bereit zum Versand.';
+    sendHint.textContent=running?'Versand läuft …':!editable?'Keine Schreibberechtigung.':!rows.length?'Bitte mindestens einen Verein auswählen.':issues.length?'Bitte die unten aufgeführten Kontakte korrigieren oder abwählen.':!complete?'Bitte Betreff und HTML-Einladung einfügen.':review?`${review} ausgewählte Adresse(n) sind mit „Prüfen“ markiert. Bitte kontrollieren.`:'Bereit zum Versand.';
+    showIssues(issues);
   }
   function render(){let rows=filtered();$('cmRows').innerHTML=rows.length?rows.map(c=>`<div class="cm-contact" data-cm-row="${h(c.id)}"><label class="cm-check"><input type="checkbox" data-club="${h(c.id)}" ${selected.has(c.id)?'checked':''} ${!editable||running?'disabled':''} aria-label="${h(c.name)} auswählen"><span><b>${h(c.name)}</b><small>${h(c.city)} · ${h(c.category||categories[0])} · ${h(c.email||'Noch keine E-Mail-Adresse')}</small></span></label><div class="cm-contact-actions">${badge(c)}${c.source&&/^https:\/\//.test(c.source)?`<a href="${h(c.source)}" target="_blank" rel="noopener noreferrer" title="Kontaktquelle">Quelle</a>`:''}${editable?`<button class="btn gray" type="button" data-cm-edit="${h(c.id)}" ${running?'disabled':''}>Bearbeiten</button>`:''}</div></div>`).join(''):'<p>Keine Vereine im aktuellen Filter.</p>';count();$('cmFilterCount').textContent=rows.length+' angezeigt';}
   async function loadContacts(){const d=await apiJson('/contacts');contacts=d.contacts;contactFooter=typeof d.contact_footer==="string"?d.contact_footer:"";editable=!!d.can_edit;selected=new Set([...selected].filter(id=>contacts.some(c=>c.id===id))); const region=$('cmRegion'),old=region.value;region.innerHTML='<option value="">Alle Regionen</option>'+[...new Set(contacts.map(c=>c.region))].sort().map(x=>`<option value="${h(x)}">${h(x)}</option>`).join('');region.value=old;root.querySelectorAll('.cm-write').forEach(e=>e.hidden=!editable);addButton.disabled=!editable||running;accessNote.hidden=editable;accessNote.textContent=editable?'':'Nur Lesezugriff: zum Hinzufügen/Bearbeiten wird die Schreibberechtigung für den Vereinsverteiler benötigt.';if(!editable)editor.hidden=true;render();preview();}
